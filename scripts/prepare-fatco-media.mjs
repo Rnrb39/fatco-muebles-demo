@@ -56,8 +56,8 @@ for(const [name,out,crf,posterAt] of [
  run(['-i',source,'-map','0:v:0','-map','0:a:0?','-c:v','libx264','-preset','fast','-crf','26','-pix_fmt','yuv420p','-c:a','aac','-b:a','96k','-movflags','+faststart','-map_metadata','-1',output]);
  const probe=JSON.parse(execFileSync('ffprobe',['-v','quiet','-show_entries','format=duration:stream=codec_type,width,height','-of','json',output],{encoding:'utf8'}));
  await record(source,output,{kind:'video',duration:Number(probe.format.duration),...probe.streams.find(s=>s.codec_type==='video')});
- run(['-ss','10','-i',source,'-frames:v','1','-c:v','libwebp','-quality','82','public/assets/terrazas-jardines-portada.webp']);
- await record(source,'public/assets/terrazas-jardines-portada.webp',{kind:'poster',frameSecond:10});
+ run(['-ss','12.5','-i',source,'-frames:v','1','-c:v','libwebp','-quality','82','public/assets/terrazas-jardines-portada.webp']);
+ await record(source,'public/assets/terrazas-jardines-portada.webp',{kind:'poster',frameSecond:12.5});
 }
 const manifest=outdoorOnly?'docs/MATERIAL-FATCO-2026-12-03.json':'docs/MATERIAL-FATCO.json';
 await writeFile(manifest,JSON.stringify({preparedOn:outdoorOnly?'2026-12-03':'2026-11-27',...(outdoorOnly?{publicationAuthorization:{confirmedBy:'Solicitante del encargo',channel:'WhatsApp, según confirmación explícita en este chat',confirmedOn:'2026-12-03',evidenceReviewed:false}}:{}),entries},null,2)+'\n');

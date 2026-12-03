@@ -72,9 +72,9 @@
       "sourceBytes": 10056049,
       "sourceSha256": "3e84705a39c7d9e4dd5b9c768795cd2555739357f26a2b5e2df2e9bef9e03351",
       "output": "public/assets/terrazas-jardines-portada.webp",
-      "outputBytes": 174322,
+      "outputBytes": 119496,
       "kind": "poster",
-      "frameSecond": 10
+      "frameSecond": 12.5
     }
   ]
 }
