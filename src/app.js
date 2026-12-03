@@ -1,8 +1,8 @@
-import { business } from './data/config.js?v=d39c15d9b3ee';
-import { projects } from './data/gallery.js?v=d39c15d9b3ee';
-import { testimonials } from './data/testimonials.js?v=d39c15d9b3ee';
-import { whatsappUrl, quoteMessage } from './services/contact.js?v=d39c15d9b3ee';
-import { initCatalog, escapeHtml as esc } from './components/catalog.js?v=d39c15d9b3ee';
+import { business } from './data/config.js?v=1230c55f657d';
+import { projects } from './data/gallery.js?v=1230c55f657d';
+import { testimonials } from './data/testimonials.js?v=1230c55f657d';
+import { whatsappUrl, quoteMessage } from './services/contact.js?v=1230c55f657d';
+import { initCatalog, escapeHtml as esc } from './components/catalog.js?v=1230c55f657d';
 
 const dialog = document.querySelector('#detail-dialog');
 const dialogContent = document.querySelector('#dialog-content');
@@ -24,8 +24,9 @@ nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 
 initCatalog((p, inquire)=>{
-  const link=whatsappUrl(`Hola, FATCO. Vi «${p.name}» (${p.id}) en su página. Quisiera consultar las opciones de este ${p.kind.toLowerCase()} y conocer sus medidas, terminaciones y valor.`);
-  showDialog(`<div class="product-detail"><img src="./assets/${p.image}" alt="${esc(p.alt)}"><div><p class="eyebrow">${esc(p.kind)}</p><h2>${esc(p.name)}</h2><p>${esc(p.description)}</p><dl><div><dt>Dimensiones</dt><dd>${p.dimensions ? esc(p.dimensions) : 'Por confirmar con FATCO'}</dd></div><div><dt>Materiales</dt><dd>${p.materials ? esc(p.materials) : 'Por confirmar con FATCO'}</dd></div><div><dt>Precio</dt><dd>${p.price == null ? 'Consultar con FATCO' : esc(new Intl.NumberFormat('es-CL',{style:'currency',currency:p.currency}).format(p.price))}</dd></div></dl><p class="small">Fotografía proporcionada por FATCO. Consulta la disponibilidad y las especificaciones de tu propuesta antes de confirmar el encargo.</p>${link?`<a class="button primary" href="${link}" target="_blank" rel="noopener noreferrer">Consultar este mueble por WhatsApp</a>`:'<p>Contacto pendiente de confirmar.</p>'}<button class="text-link quote-this" data-name="${esc(p.name)}">Incluir en mi cotización</button></div></div>`,p.name);
+  const link=whatsappUrl(`Hola, FATCO. Vi «${p.name}» (${p.id}) en su página. Quisiera conocer las opciones de esta propuesta, sus medidas, terminaciones y valor.`);
+  showDialog(`<div class="product-detail"><div class="product-media"><img id="product-main-image" src="./assets/${p.image}" alt="${esc(p.alt)}">${p.images.length>1?`<div class="product-thumbnails" role="group" aria-label="Vistas de ${esc(p.name)}">${p.images.map((image,i)=>`<button type="button" data-product-view="${i}" aria-label="Ver vista ${i+1} de ${esc(p.name)}" aria-pressed="${i===0}"><img src="./assets/${image}" alt="" loading="lazy"><span>Vista ${i+1}</span></button>`).join('')}</div>`:''}</div><div><p class="eyebrow">${esc(p.kind)}</p><h2>${esc(p.name)}</h2><p>${esc(p.description)}</p><dl><div><dt>Dimensiones</dt><dd>${p.dimensions ? esc(p.dimensions) : 'Por confirmar con FATCO'}</dd></div><div><dt>Materiales</dt><dd>${p.materials ? esc(p.materials) : 'Por confirmar con FATCO'}</dd></div><div><dt>Precio</dt><dd>${p.price == null ? 'Consultar con FATCO' : esc(new Intl.NumberFormat('es-CL',{style:'currency',currency:p.currency}).format(p.price))}</dd></div></dl><p class="small">Fotografía proporcionada por FATCO. Consulta la disponibilidad y las especificaciones de tu propuesta antes de confirmar el encargo.</p>${link?`<a class="button primary" href="${link}" target="_blank" rel="noopener noreferrer">Consultar este mueble por WhatsApp</a>`:'<p>Contacto pendiente de confirmar.</p>'}<button class="text-link quote-this" data-name="${esc(p.name)}">Incluir en mi cotización</button></div></div>`,p.name);
+  dialogContent.querySelectorAll('[data-product-view]').forEach(button=>button.addEventListener('click',()=>{const i=Number(button.dataset.productView),image=dialogContent.querySelector('#product-main-image');image.src='./assets/'+p.images[i];image.alt=i===0?p.alt:`Vista ${i+1} de ${p.name}, fotografía proporcionada por FATCO`;dialogContent.querySelectorAll('[data-product-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));}));
   dialogContent.querySelector('.quote-this').addEventListener('click',()=>{dialog.close(); document.querySelector('#quote-type').value=p.kind; document.querySelector('#quote-message').value=`Me interesa consultar por «${p.name}». `; document.querySelector('#cotizar').scrollIntoView({behavior:'smooth'}); document.querySelector('#quote-name').focus({preventScroll:true});});
 });
 
