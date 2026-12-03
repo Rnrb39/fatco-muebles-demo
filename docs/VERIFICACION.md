@@ -52,3 +52,7 @@ Las capturas de esta sesión se guardan localmente en `docs/qa/`, excluidas del 
 ## Actualización con material real — 27/11/2026
 
 La evidencia y los límites de la revisión de esta versión están en [PERSONALIZACION-2026-11-27.md](PERSONALIZACION-2026-11-27.md). Sustituye las referencias de contenido de la versión inicial: ahora se usan exclusivamente las cinco fotografías, el logotipo y los dos videos entregados por FATCO.
+
+## Terrazas y jardines — 03/12/2026
+
+Ver [PERSONALIZACION-2026-12-03.md](PERSONALIZACION-2026-12-03.md) para el nuevo lote, autorización confirmada, despliegue y comprobaciones acotadas. Sustituye la clasificación anterior de línea estándar por Muebles para terrazas y jardines.
