@@ -1,0 +1,80 @@
+{
+  "preparedOn": "2026-12-03",
+  "publicationAuthorization": {
+    "confirmedBy": "Solicitante del encargo",
+    "channel": "WhatsApp, según confirmación explícita en este chat",
+    "confirmedOn": "2026-12-03",
+    "evidenceReviewed": false
+  },
+  "entries": [
+    {
+      "source": "imagenes-fatco/IMG_20261201_164401.jpg",
+      "sourceBytes": 7246574,
+      "sourceSha256": "b790064647497bf4f74de80a1e2a21940545a357f96795a4c0c2260326802dbd",
+      "output": "public/assets/conjunto-jardin-perspectiva.webp",
+      "outputBytes": 601192,
+      "kind": "photo"
+    },
+    {
+      "source": "imagenes-fatco/IMG_20261201_164416.jpg",
+      "sourceBytes": 5757967,
+      "sourceSha256": "66a562ed4c97927ded22fb82d8cad1b355c74598a3f8c8d416394de52c1375f6",
+      "output": "public/assets/sillon-terraza.webp",
+      "outputBytes": 513604,
+      "kind": "photo"
+    },
+    {
+      "source": "imagenes-fatco/IMG_20261201_164423.jpg",
+      "sourceBytes": 5957299,
+      "sourceSha256": "ad2eb35c75b83f8fbd6786381de78aabf7d306b14ef281abedc6af75848a6292",
+      "output": "public/assets/banco-exterior.webp",
+      "outputBytes": 537038,
+      "kind": "photo"
+    },
+    {
+      "source": "imagenes-fatco/IMG_20261201_164443.jpg",
+      "sourceBytes": 6728045,
+      "sourceSha256": "86ed0fd07047159082e19cf80112df3945906192eb3bcc50ccb7dad98c17f0c8",
+      "output": "public/assets/conjunto-jardin.webp",
+      "outputBytes": 549844,
+      "kind": "photo"
+    },
+    {
+      "source": "imagenes-fatco/IMG_20261201_164501.jpg",
+      "sourceBytes": 7487049,
+      "sourceSha256": "2eaf5d9c10795b29c1b4e96d9ddea2c0c88f6044bc791d43227b01e25a771947",
+      "output": "public/assets/conjunto-jardin-lateral.webp",
+      "outputBytes": 651590,
+      "kind": "photo"
+    },
+    {
+      "source": "imagenes-fatco/IMG_20261201_175443.jpg",
+      "sourceBytes": 5472579,
+      "sourceSha256": "57cba60e57e9687d5a3ee1bce2f1e2c423b2fb8d50a4432c579deafae9275a0e",
+      "output": "public/assets/conjunto-terraza-ambiente.webp",
+      "outputBytes": 480290,
+      "kind": "photo"
+    },
+    {
+      "source": "videos-fatco/d64ef0882d9ff2dd4c0454cd7ab26f05.mp4",
+      "sourceBytes": 10056049,
+      "sourceSha256": "3e84705a39c7d9e4dd5b9c768795cd2555739357f26a2b5e2df2e9bef9e03351",
+      "output": "public/assets/terrazas-jardines.mp4",
+      "outputBytes": 6125156,
+      "kind": "video",
+      "duration": 20.015601,
+      "codec_type": "video",
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "source": "videos-fatco/d64ef0882d9ff2dd4c0454cd7ab26f05.mp4",
+      "sourceBytes": 10056049,
+      "sourceSha256": "3e84705a39c7d9e4dd5b9c768795cd2555739357f26a2b5e2df2e9bef9e03351",
+      "output": "public/assets/terrazas-jardines-portada.webp",
+      "outputBytes": 174322,
+      "kind": "poster",
+      "frameSecond": 10
+    }
+  ]
+}

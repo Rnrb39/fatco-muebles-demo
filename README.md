@@ -74,3 +74,13 @@ Las referencias informaron el uso de fotografías protagonistas, proyectos y rec
 ## Preparación del material real
 
 `node scripts/prepare-fatco-media.mjs` usa FFmpeg/FFprobe instalados en el equipo para generar las copias web. Requiere los originales locales ignorados por Git y no los modifica. No es necesario ejecutarlo en GitHub Pages ni al reconstruir un cambio de texto. Los archivos de origen no se incluyen en la publicación. La copia corta pesa 3,65 MB y la larga 11,42 MB; el sitio conserva la condición de prototipo. Antes de operar comercialmente se debe revisar el alojamiento definitivo y las condiciones de GitHub Pages.
+
+## Actualización del 3 de diciembre de 2026
+
+La categoría anterior se reemplazó por **Muebles para terrazas y jardines**. El catálogo contiene tres propuestas exteriores (sillón, banco y conjunto) y dos de fabricación a medida. Las fotografías del mismo conjunto son vistas complementarias en una ficha, no productos duplicados. El menú enlaza la nueva sección; su acceso al catálogo selecciona el filtro correspondiente.
+
+El nuevo lote comprende seis fotos y un video, copiados exclusivamente desde la carpeta FATCO de received-files, sin mover ni eliminar los originales administrados por Mi Plataforma. La publicación fue autorizada por el solicitante, quien confirmó la autorización por WhatsApp en este chat el 03/12/2026. No se accedió al contenido de esa conversación ni se publicaron documentos privados.
+
+`node scripts/prepare-fatco-media.mjs --outdoor-20261203` prepara únicamente ese lote con los mismos instrumentos FFmpeg/FFprobe. Las correspondencias, hashes y tamaños están en `docs/MATERIAL-FATCO-2026-12-03.json`. Las seis fotos suman 3.333.558 bytes en WebP (38.649.513 originales); el MP4 H.264/AAC pesa 6.125.156 bytes (10.056.049 originales), dura 20 segundos y conserva 720 × 1280. No se modifican los originales. La presentación general y el recorrido del clóset se conservan.
+
+La verificación acotada de esta actualización es `node scripts/check-outdoor.mjs`; con `--public` comprueba únicamente los archivos nuevos o modificados en la URL pública. No se repiten pruebas de Mi Plataforma ni de la recepción.

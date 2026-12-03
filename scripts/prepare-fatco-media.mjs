@@ -5,11 +5,13 @@ import { createHash } from 'node:crypto';
 await mkdir('public/assets', {recursive:true});
 await mkdir('docs', {recursive:true});
 const entries=[];
+const outdoorOnly=process.argv.includes('--outdoor-20261203');
 const run=args=>execFileSync('ffmpeg',['-hide_banner','-loglevel','error',...args,'-y'],{stdio:'inherit'});
 async function record(source,output,extra={}) {
  const bytes=await readFile(source), web=await readFile(output);
  entries.push({source,sourceBytes:bytes.length,sourceSha256:createHash('sha256').update(bytes).digest('hex'),output,outputBytes:web.length,...extra});
 }
+if(!outdoorOnly) {
 for(const [name,out] of [
  ['WhatsApp Image 2026-11-20 at 17.51.44.jpeg','asientos-taller'],
  ['WhatsApp Image 2026-11-20 at 17.52.52.jpeg','conjunto-terraza'],
@@ -37,5 +39,26 @@ for(const [name,out,crf,posterAt] of [
  await record(source,output,{kind:'video',duration:Number(probe.format.duration),...probe.streams.find(s=>s.codec_type==='video')});
  await record(source,'public/assets/'+out+'-portada.webp',{kind:'poster',frameSecond:Number(posterAt)});
 }
-await writeFile('docs/MATERIAL-FATCO.json',JSON.stringify({preparedOn:'2026-11-27',entries},null,2)+'\n');
+} else {
+ for(const [name,out] of [
+  ['IMG_20261201_164401.jpg','conjunto-jardin-perspectiva'],
+  ['IMG_20261201_164416.jpg','sillon-terraza'],
+  ['IMG_20261201_164423.jpg','banco-exterior'],
+  ['IMG_20261201_164443.jpg','conjunto-jardin'],
+  ['IMG_20261201_164501.jpg','conjunto-jardin-lateral'],
+  ['IMG_20261201_175443.jpg','conjunto-terraza-ambiente'],
+ ]) {
+  const source='imagenes-fatco/'+name,output='public/assets/'+out+'.webp';
+  run(['-i',source,'-vf','scale=1600:1600:force_original_aspect_ratio=decrease','-c:v','libwebp','-quality','82','-map_metadata','-1',output]);
+  await record(source,output,{kind:'photo'});
+ }
+ const source='videos-fatco/d64ef0882d9ff2dd4c0454cd7ab26f05.mp4',output='public/assets/terrazas-jardines.mp4';
+ run(['-i',source,'-map','0:v:0','-map','0:a:0?','-c:v','libx264','-preset','fast','-crf','26','-pix_fmt','yuv420p','-c:a','aac','-b:a','96k','-movflags','+faststart','-map_metadata','-1',output]);
+ const probe=JSON.parse(execFileSync('ffprobe',['-v','quiet','-show_entries','format=duration:stream=codec_type,width,height','-of','json',output],{encoding:'utf8'}));
+ await record(source,output,{kind:'video',duration:Number(probe.format.duration),...probe.streams.find(s=>s.codec_type==='video')});
+ run(['-ss','10','-i',source,'-frames:v','1','-c:v','libwebp','-quality','82','public/assets/terrazas-jardines-portada.webp']);
+ await record(source,'public/assets/terrazas-jardines-portada.webp',{kind:'poster',frameSecond:10});
+}
+const manifest=outdoorOnly?'docs/MATERIAL-FATCO-2026-12-03.json':'docs/MATERIAL-FATCO.json';
+await writeFile(manifest,JSON.stringify({preparedOn:outdoorOnly?'2026-12-03':'2026-11-27',...(outdoorOnly?{publicationAuthorization:{confirmedBy:'Solicitante del encargo',channel:'WhatsApp, según confirmación explícita en este chat',confirmedOn:'2026-12-03',evidenceReviewed:false}}:{}),entries},null,2)+'\n');
 console.log(JSON.stringify(entries.map(({output,sourceBytes,outputBytes})=>({output,sourceBytes,outputBytes}))));
