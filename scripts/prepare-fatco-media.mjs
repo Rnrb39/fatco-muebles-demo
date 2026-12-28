@@ -2,12 +2,15 @@
 import { execFileSync } from 'node:child_process';
 import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { originalPath } from './original-path.mjs';
+if(process.argv.includes('--library')){await import('./prepare-library.mjs');process.exit(0);}
 await mkdir('public/assets', {recursive:true});
 await mkdir('docs', {recursive:true});
 const entries=[];
 const outdoorOnly=process.argv.includes('--outdoor-20261203');
-const run=args=>execFileSync('ffmpeg',['-hide_banner','-loglevel','error',...args,'-y'],{stdio:'inherit'});
+const run=args=>execFileSync('ffmpeg',['-hide_banner','-loglevel','error',...args.map(a=>/^(imagenes|videos)-fatco\//.test(a)?originalPath(a):a),'-y'],{stdio:'inherit'});
 async function record(source,output,extra={}) {
+ source=originalPath(source);
  const bytes=await readFile(source), web=await readFile(output);
  entries.push({source,sourceBytes:bytes.length,sourceSha256:createHash('sha256').update(bytes).digest('hex'),output,outputBytes:web.length,...extra});
 }

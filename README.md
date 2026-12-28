@@ -1,86 +1,39 @@
-# FATCO Muebles — prototipo
+# FATCO Muebles — prototipo por ambientes
 
-Proyecto independiente en `C:\xampp\htdocs\proyecto-fatco`. Sitio estático modular, sin dependencias de ejecución, rastreadores ni servicios de pago. Node.js 20 o superior para las herramientas locales. No necesita PHP ni modificar otras webs de XAMPP.
+Proyecto existente: `C:\xampp\htdocs\proyecto-fatco`. Revisión: https://rnrb39.github.io/fatco-muebles-demo/
 
-## Uso local
+Sitio estático sin dependencias de ejecución, analítica ni servicios de pago. Conserva la identidad, el logotipo, contactos, cotización y material anterior. No requiere modificar Mi Plataforma ni la recepción de Oficina Digital para Pymes.
 
-```powershell
-npm run build
-npm run check
-npm run dev
-```
+## Edición y construcción
 
-Abrir http://127.0.0.1:4173. El servidor sirve `dist/`. Después de editar, reconstruir y recargar el navegador. No abrir index.html directamente desde el explorador: los módulos ES requieren HTTP.
+- `src/data/spaces.js`: categorías, estado enabled, proyectos, grupos de fotografías y videos. Es la única configuración editorial.
+- `src/data/media.js`: biblioteca generada con rutas y dimensiones de recursos web.
+- `src/data/config.js`: datos comerciales y único número de WhatsApp.
+- `scripts/render-site.mjs`: plantillas compartidas de portada, ambiente, servicio y contacto.
+- `src/components/*.html`: fragmentos conservados de portada, presentación, proceso y formulario.
+- `src/app.js`: navegación, ampliación de fotos, contexto de consulta y validación/revisión del formulario.
+- `src/styles.css`: identidad existente y adaptación de las páginas.
+- `index.html`: portada generada por el build. Modificar la plantilla compartida, no el archivo generado.
 
-## Estructura
+`npm run build` genera siete páginas en dist: index.html, cocinas.html, dormitorios-closets.html, quinchos.html, terrazas-jardines.html, proyectos-a-medida.html y contacto.html. Las rutas relativas funcionan en la subruta de GitHub Pages y en la raíz de un dominio futuro. La variable de construcción FATCO_SITE_URL ajusta únicamente la imagen social absoluta al migrar el dominio. Living y comedor permanece desactivado: se activará con enabled:true y material representativo, sin añadir galerías vacías.
 
-- `index.html`: estructura semántica de las secciones.
-- `src/styles.css`: identidad, estados, animaciones y diseño adaptable.
-- `src/app.js`: navegación, galería, modales y formulario.
-- `src/components/catalog.js`: tarjetas, búsqueda y filtros.
-- `src/data/config.js`: configuración comercial y único número de WhatsApp usado por los enlaces.
-- `src/data/catalog.js`: productos, categorías, fotos, descripción, dimensiones, materiales y precio opcional.
-- `src/data/gallery.js`: trabajos con enlaces a publicaciones originales.
-- `src/data/testimonials.js`: comentarios autorizados; vacío de forma deliberada.
-- `src/services/contact.js`: construcción de mensajes y URL de WhatsApp.
-- `public/assets/`: imágenes locales y favicon.
-- `public/fuentes.html`: procedencia, privacidad y límites de la demostración.
-- `scripts/`: construcción, comprobación, servidor y publicación.
-- `docs/ARQUITECTURA.md`: evolución sin reconstruir la interfaz.
-- `docs/VERIFICACION.md`: comprobaciones realizadas y límites de la revisión.
+`npm run dev` sirve dist en http://127.0.0.1:4173. Los enlaces antiguos #a-medida, #terrazas-jardines, #proyectos, #catalogo y #cotizar llevan al contenido correspondiente. La página principal y el enlace de revisión se conservan.
 
-## Alcance funcional
+## Originales y optimización
 
-Inicio, muebles a medida, selección de tres alternativas fotografiadas por FATCO, clasificadas en línea estándar y fabricación a medida, filtros por ambiente, búsqueda combinada sin distinción de tildes, estado vacío y restablecimiento, fichas con consulta individual, galería ampliable, proceso propuesto, presentación, espacio de testimonios, cotización validada con resumen editable mediante regreso al formulario, copia de consulta, enlaces a Instagram y botón flotante de WhatsApp. Navegación móvil, enfoque visible, cierre de modales por Escape, reducción de movimiento y carga diferida de imágenes.
+Los originales están excluidos de Git y se respetan las subcarpetas manuales cocina, dormitorio, quincho y terraza. `node scripts/prepare-library.mjs` recorre ambos árboles, reconoce material publicado por SHA-256, reutiliza las copias existentes y procesa únicamente recursos sin copia web. También se admite `node scripts/prepare-fatco-media.mjs --library`. El inventario actualizado es docs/MEDIA-LIBRARY.json. Los inventarios de noviembre y diciembre se conservan como evidencia histórica: sus rutas originales describen la organización de esa fecha.
 
-No hay envío de formulario a un backend. El usuario revisa el mensaje y decide continuar y enviarlo desde WhatsApp. No se almacenan datos en localStorage, cookies ni base de datos.
+Los modos históricos del preparador localizan por nombre único los archivos trasladados mediante scripts/original-path.mjs. No es necesario regenerar recursos para cambiar textos o categorías. Los scripts históricos check-outdoor/verify-public describen estructuras anteriores; el control vigente es npm run check y node scripts/check.mjs --public.
 
-## Datos comerciales
+El nuevo lote de cocinas (21 fotografías y IMG_6957.MOV) fue autorizado expresamente por el solicitante en este chat, confirmando la autorización por WhatsApp. No se accedió a esa conversación. Se preservaron los originales y sus hashes; el MOV de 298 MB se publica exclusivamente mediante una copia MP4 optimizada, sin sus pistas auxiliares ni metadatos originales.
 
-El teléfono se leyó el 24/11/2026 en la biografía pública de @fatcomuebles: `+56 990 59 9959`, normalizado como `56990599959`. Se centraliza en `src/data/config.js`; confirmar vigencia con el propietario. La misma fuente indica La Cruz, Quillota, La Calera y la quinta región.
+## Comprobación y publicación
 
-El 27/11/2026 se integraron las cinco fotografías, el logotipo y los dos videos entregados en `imagenes-fatco/` y `videos-fatco/`. Los originales se conservan localmente, se verifican por SHA-256 y se excluyen de Git. Las copias WebP y MP4 están en `public/assets/`; `docs/MATERIAL-FATCO.json` documenta su procedencia, tamaños y transformación. El cliente confirmó sillones de madera y metal como estándar, y clósets y mobiliario de quincho como muebles a medida. Las denominaciones son descriptivas; no se inventaron precios, stock, medidas, especies de madera ni fichas técnicas.
+1. npm run build
+2. npm run check
+3. node scripts/publish-github.mjs
+4. Esperar el despliegue del commit de gh-pages y ejecutar node scripts/check.mjs --public.
 
-El correo confirmado es `Fatcospa@gmail.com`, centralizado en `src/data/config.js`. Se mantiene el teléfono anterior sin cambios. No hay testimonios incorporados. El video de presentación (29 s) aparece en Somos FATCO; el recorrido de un clóset (2 min 16 s) se abre desde la galería. Ambos usan controles nativos, proporciones originales, `playsinline` y `preload="none"`, sin autoplay. El logotipo proviene del JPEG recibido; solo se quitaron márgenes exteriores vacíos y se generó un favicon con el símbolo oficial. El icono WhatsApp es Bootstrap Icons, MIT, con licencia incluida.
-Antes de lanzamiento comercial: confirmar catálogo y precios, fichas técnicas, derechos de las imágenes, fotografías definitivas, identidad gráfica, datos de empresa, cobertura, despacho, instalación, plazos, garantías y condiciones. Incorporar testimonios únicamente con comentario original, fuente y evidencia de autorización.
+main mantiene las fuentes; gh-pages publica solo dist. La herramienta existente usa Git Credential Manager sin imprimir secretos. Los recursos ya verificados y sin cambios se comprueban con HEAD; los documentos, módulos y nuevos recursos publicados se comparan por SHA-256. No se repiten pruebas de Mi Plataforma.
 
-## Publicación gratuita
-
-Destino: GitHub Pages, repositorio independiente `fatco-muebles-demo`. El script usa Git Credential Manager, no imprime credenciales ni las escribe en archivos. Crea un repositorio público nuevo; si el nombre ya existe y no hay estado local de publicación, se detiene sin modificarlo.
-
-```powershell
-npm run build
-npm run check
-node scripts/publish-github.mjs
-node scripts/publish-github.mjs --status
-node scripts/verify-public.mjs
-```
-
-`main` conserva las fuentes y `gh-pages` publica únicamente `dist/`. Los cambios requieren reconstrucción y una nueva ejecución del script. `.publication.json` conserva el repositorio y la URL, sin secretos. No se ha contratado dominio, hosting de pago ni suscripciones.
-
-Cloudflare Pages también admite `dist/` con Direct Upload. Se prefirió GitHub Pages porque la sesión local de Cloudflare estaba vencida. `public/_headers` se incluye por compatibilidad con Cloudflare; GitHub Pages no aplica ese archivo. En GitHub se utilizan los metadatos noindex/nofollow/noarchive en ambos documentos HTML y `robots.txt` con Disallow. Estas indicaciones desalientan la indexación; no son un control de acceso.
-
-## Fuentes
-
-- https://www.instagram.com/fatcomuebles/
-- https://espaciohogar.cl/categoria/muebles-a-medida/
-- https://arcamuebles.cl/pages/profesionales
-- Material visual entregado por FATCO: ver `docs/MATERIAL-FATCO.json`.
-- Icono WhatsApp: https://icons.getbootstrap.com/icons/whatsapp/ (MIT).
-
-Las referencias informaron el uso de fotografías protagonistas, proyectos y recorrido de cotización. No se copiaron sus diseños, condiciones comerciales ni textos. Se conserva la composición cálida del prototipo; el monograma provisional se reemplazó por el logotipo oficial entregado por FATCO.
-
-
-## Preparación del material real
-
-`node scripts/prepare-fatco-media.mjs` usa FFmpeg/FFprobe instalados en el equipo para generar las copias web. Requiere los originales locales ignorados por Git y no los modifica. No es necesario ejecutarlo en GitHub Pages ni al reconstruir un cambio de texto. Los archivos de origen no se incluyen en la publicación. La copia corta pesa 3,65 MB y la larga 11,42 MB; el sitio conserva la condición de prototipo. Antes de operar comercialmente se debe revisar el alojamiento definitivo y las condiciones de GitHub Pages.
-
-## Actualización del 3 de diciembre de 2026
-
-La categoría anterior se reemplazó por **Muebles para terrazas y jardines**. El catálogo contiene tres propuestas exteriores (sillón, banco y conjunto) y dos de fabricación a medida. Las fotografías del mismo conjunto son vistas complementarias en una ficha, no productos duplicados. El menú enlaza la nueva sección; su acceso al catálogo selecciona el filtro correspondiente.
-
-El nuevo lote comprende seis fotos y un video, copiados exclusivamente desde la carpeta FATCO de received-files, sin mover ni eliminar los originales administrados por Mi Plataforma. La publicación fue autorizada por el solicitante, quien confirmó la autorización por WhatsApp en este chat el 03/12/2026. No se accedió al contenido de esa conversación ni se publicaron documentos privados.
-
-`node scripts/prepare-fatco-media.mjs --outdoor-20261203` prepara únicamente ese lote con los mismos instrumentos FFmpeg/FFprobe. Las correspondencias, hashes y tamaños están en `docs/MATERIAL-FATCO-2026-12-03.json`. Las seis fotos suman 3.333.558 bytes en WebP (38.649.513 originales); el MP4 H.264/AAC pesa 6.125.156 bytes (10.056.049 originales), dura 20 segundos y conserva 720 × 1280. No se modifican los originales. La presentación general y el recorrido del clóset se conservan.
-
-La verificación acotada de esta actualización es `node scripts/check-outdoor.mjs`; con `--public` comprueba únicamente los archivos nuevos o modificados en la URL pública. No se repiten pruebas de Mi Plataforma ni de la recepción.
+Antes de un lanzamiento comercial faltan precios, disponibilidad, dimensiones, materiales específicos, plazos, garantías y condiciones. Los nombres de los proyectos son descriptivos. Se mantienen prototipo, noindex/nofollow/noarchive y robots.txt. No hay testimonios incorporados sin autorización. El formulario prepara una consulta y solo el visitante decide enviarla en WhatsApp; no guarda información privada en el sitio.

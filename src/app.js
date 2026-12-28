@@ -1,47 +1,49 @@
 import { business } from './data/config.js';
-import { projects } from './data/gallery.js';
-import { testimonials } from './data/testimonials.js';
+import { activeSpaces, projects } from './data/spaces.js';
+import { media } from './data/media.js';
 import { whatsappUrl, quoteMessage } from './services/contact.js';
-import { initCatalog, escapeHtml as esc } from './components/catalog.js';
-
-const dialog = document.querySelector('#detail-dialog');
-const dialogContent = document.querySelector('#dialog-content');
-let lastFocus;
-function showDialog(html, label) { lastFocus=document.activeElement; dialogContent.innerHTML=html; dialog.setAttribute('aria-label',label); dialog.showModal(); document.body.classList.add('modal-open'); }
-dialog.addEventListener('close',()=>{ document.body.classList.remove('modal-open'); lastFocus?.focus(); });
-document.querySelector('#close-dialog').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
-document.querySelectorAll('[data-instagram]').forEach(a=>{ a.href=business.instagram; });
-document.querySelectorAll('[data-whatsapp]').forEach(a=>{ const url=whatsappUrl(); if(url)a.href=url; else {a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.title='Contacto pendiente de confirmar';} });
-document.querySelector('[data-phone]').textContent=business.phoneDisplay;
+import { escapeHtml as esc } from './components/catalog.js';
+const page=document.body.dataset.page,space=activeSpaces.find(s=>s.id===document.body.dataset.space);
+if(page==='index.html'){
+ const legacy={'#a-medida':'proyectos-a-medida.html','#terrazas-jardines':'terrazas-jardines.html','#proyectos':'proyectos-a-medida.html','#cotizar':'contacto.html#cotizar','#catalogo':'index.html#ambientes'};
+ const target=legacy[location.hash];if(target)location.replace(new URL('./'+target,location.href));
+}
+document.querySelectorAll('[data-instagram]').forEach(a=>a.href=business.instagram);
 document.querySelectorAll('[data-email]').forEach(a=>{a.href='mailto:'+business.email;a.textContent=business.email;});
+document.querySelectorAll('[data-phone]').forEach(a=>a.textContent=business.phoneDisplay);
 document.querySelectorAll('[data-coverage]').forEach(e=>e.textContent=business.coverage);
-
-const menu=document.querySelector('#menu-toggle'), nav=document.querySelector('#main-nav');
+document.querySelectorAll('[data-whatsapp]').forEach(a=>{const message=space?`Hola, FATCO. Quisiera consultar por ${space.name.toLowerCase()}.`:undefined;const url=whatsappUrl(message);if(url)a.href=url;else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');}});
+const menu=document.querySelector('#menu-toggle'),nav=document.querySelector('#main-nav');
 function closeMenu(){menu.setAttribute('aria-expanded','false');nav.classList.remove('open');}
 menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open);});
 nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
-
-initCatalog((p, inquire)=>{
-  const link=whatsappUrl(`Hola, FATCO. Vi «${p.name}» (${p.id}) en su página. Quisiera conocer las opciones de esta propuesta, sus medidas, terminaciones y valor.`);
-  showDialog(`<div class="product-detail"><div class="product-media"><img id="product-main-image" src="./assets/${p.image}" alt="${esc(p.alt)}">${p.images.length>1?`<div class="product-thumbnails" role="group" aria-label="Vistas de ${esc(p.name)}">${p.images.map((image,i)=>`<button type="button" data-product-view="${i}" aria-label="Ver vista ${i+1} de ${esc(p.name)}" aria-pressed="${i===0}"><img src="./assets/${image}" alt="" loading="lazy"><span>Vista ${i+1}</span></button>`).join('')}</div>`:''}</div><div><p class="eyebrow">${esc(p.kind)}</p><h2>${esc(p.name)}</h2><p>${esc(p.description)}</p><dl><div><dt>Dimensiones</dt><dd>${p.dimensions ? esc(p.dimensions) : 'Por confirmar con FATCO'}</dd></div><div><dt>Materiales</dt><dd>${p.materials ? esc(p.materials) : 'Por confirmar con FATCO'}</dd></div><div><dt>Precio</dt><dd>${p.price == null ? 'Consultar con FATCO' : esc(new Intl.NumberFormat('es-CL',{style:'currency',currency:p.currency}).format(p.price))}</dd></div></dl><p class="small">Fotografía proporcionada por FATCO. Consulta la disponibilidad y las especificaciones de tu propuesta antes de confirmar el encargo.</p>${link?`<a class="button primary" href="${link}" target="_blank" rel="noopener noreferrer">Consultar este mueble por WhatsApp</a>`:'<p>Contacto pendiente de confirmar.</p>'}<button class="text-link quote-this" data-name="${esc(p.name)}">Incluir en mi cotización</button></div></div>`,p.name);
-  dialogContent.querySelectorAll('[data-product-view]').forEach(button=>button.addEventListener('click',()=>{const i=Number(button.dataset.productView),image=dialogContent.querySelector('#product-main-image');image.src='./assets/'+p.images[i];image.alt=i===0?p.alt:`Vista ${i+1} de ${p.name}, fotografía proporcionada por FATCO`;dialogContent.querySelectorAll('[data-product-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));}));
-  dialogContent.querySelector('.quote-this').addEventListener('click',()=>{dialog.close(); document.querySelector('#quote-type').value=p.kind; document.querySelector('#quote-message').value=`Me interesa consultar por «${p.name}». `; document.querySelector('#cotizar').scrollIntoView({behavior:'smooth'}); document.querySelector('#quote-name').focus({preventScroll:true});});
-});
-
-document.querySelector('#gallery-grid').innerHTML=projects.map((p,i)=>`<article class="project-card ${i===0?'featured':''}"><button class="project-image" data-gallery="${p.id}" aria-label="${p.video?'Ver video de':'Ampliar'} ${esc(p.title)}"><img src="./assets/${p.image}" alt="${esc(p.alt)}" loading="lazy" width="${p.width||1200}" height="${p.height||1600}"><span class="gallery-plus ${p.video?'video-play':''}" aria-hidden="true">${p.video?'▶':'＋'}</span>${p.video?'<span class="video-duration">Video · 2 min 16 s</span>':''}</button><div class="project-caption"><div><span class="eyebrow">${esc(p.type)}</span><h3>${esc(p.title)}</h3></div><span class="project-origin">FATCO</span></div></article>`).join('');
-document.querySelector('#gallery-grid').addEventListener('click',e=>{
- const b=e.target.closest('[data-gallery]');if(!b)return;const p=projects.find(x=>x.id===b.dataset.gallery);
- showDialog(`<figure class="lightbox">${p.video?`<video controls playsinline preload="none" poster="./assets/${p.image}" width="${p.width}" height="${p.height}" aria-label="Recorrido del clóset FATCO"><source src="./assets/${p.video}" type="video/mp4">Tu navegador no puede reproducir el video. <a href="./assets/${p.video}">Abrir video</a>.</video>`:`<img src="./assets/${p.image}" alt="${esc(p.alt)}">`}<figcaption><h2>${esc(p.title)}</h2><p>Material proporcionado por FATCO Muebles.</p></figcaption></figure>`,p.title);
-});
-dialog.addEventListener('close',()=>dialogContent.querySelectorAll('video').forEach(v=>v.pause()));
-
-const approved=testimonials.filter(t=>t.consent?.approved===true&&t.consent.evidenceRef&&t.sourceUrl?.startsWith('https://www.instagram.com/'));
-if(approved.length) document.querySelector('#testimonials-content').innerHTML=approved.map(t=>`<blockquote><p>“${esc(t.quote)}”</p><footer>${esc(t.authorDisplay)} · <a href="${esc(t.sourceUrl)}" target="_blank" rel="noopener noreferrer">Ver comentario original</a></footer></blockquote>`).join('');
-
+const dialog=document.querySelector('#detail-dialog'),dialogContent=document.querySelector('#dialog-content');let lastFocus,gallery;
+function showDialog(html,label){lastFocus=document.activeElement;dialogContent.innerHTML=html;dialog.setAttribute('aria-label',label);dialog.showModal();document.body.classList.add('modal-open');}
+dialog.addEventListener('close',()=>{dialogContent.querySelectorAll('video').forEach(v=>v.pause());document.body.classList.remove('modal-open');gallery=null;lastFocus?.focus();});
+document.querySelector('#close-dialog').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+function changeView(i){
+ if(!gallery)return;gallery.index=(i+gallery.project.images.length)%gallery.project.images.length;
+ const m=media[gallery.project.images[gallery.index]],image=dialogContent.querySelector('#gallery-image');
+ image.src='./'+m.src;image.alt=`${gallery.project.name} · Vista ${gallery.index+1}`;
+ dialogContent.querySelector('#full-photo').href='./'+m.src;
+ dialogContent.querySelector('#gallery-counter').textContent=`Vista ${gallery.index+1} de ${gallery.project.images.length}`;
+ dialogContent.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.view)===gallery.index)));
+}
+function showProject(project){
+ const environment=activeSpaces.find(s=>s.id===project.space),first=media[project.images[0]];
+ const consultation=whatsappUrl(`Hola, FATCO. Vi «${project.name}» en ${environment.name}. Quisiera consultar las posibilidades para mi espacio, medidas, terminaciones y valor.`);
+ const quote='./contacto.html?'+new URLSearchParams({ambiente:project.space,proyecto:project.id})+'#cotizar';
+ showDialog(`<div class="project-viewer"><div class="gallery-stage"><img id="gallery-image" src="./${first.src}" alt="${esc(project.name)} · Vista 1"><div class="gallery-controls">${project.images.length>1?'<button type="button" id="previous-view" aria-label="Vista anterior">←</button>':''}<span id="gallery-counter" role="status">Vista 1 de ${project.images.length}</span>${project.images.length>1?'<button type="button" id="next-view" aria-label="Vista siguiente">→</button>':''}<a id="full-photo" href="./${first.src}" target="_blank" rel="noopener noreferrer">Abrir foto completa ↗</a></div>${project.images.length>1?`<div class="gallery-thumbnails" role="group" aria-label="Vistas de ${esc(project.name)}">${project.images.map((id,i)=>`<button type="button" data-view="${i}" aria-pressed="${i===0}" aria-label="Ver vista ${i+1}"><img src="./${media[id].src}" alt="" loading="lazy"><span>${i+1}</span></button>`).join('')}</div>`:''}</div><div class="project-viewer-copy"><p class="eyebrow">${esc(environment.name)}</p><h2>${esc(project.name)}</h2><p>${esc(project.description)}</p><dl><div><dt>Dimensiones y materiales</dt><dd>Por confirmar con FATCO</dd></div><div><dt>Valor y disponibilidad</dt><dd>Consultar con FATCO</dd></div></dl><a class="button primary" href="${consultation}" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a><a class="text-link" href="${quote}">Incluir en mi cotización</a></div></div>`,project.name);
+ gallery={project,index:0};
+ dialogContent.querySelector('#previous-view')?.addEventListener('click',()=>changeView(gallery.index-1));
+ dialogContent.querySelector('#next-view')?.addEventListener('click',()=>changeView(gallery.index+1));
+ dialogContent.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>changeView(Number(b.dataset.view))));
+}
+document.querySelectorAll('[data-project]').forEach(b=>b.addEventListener('click',()=>{const project=projects.find(p=>p.id===b.dataset.project);if(project)showProject(project);}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();if(dialog.open&&gallery&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();changeView(gallery.index+(e.key==='ArrowLeft'?-1:1));}});
 const form=document.querySelector('#quote-form');
-form.addEventListener('submit',e=>{
+if(form)form.addEventListener('submit',e=>{
   e.preventDefault(); if(!form.reportValidity())return;
   const data=Object.fromEntries(new FormData(form));
   for(const key of ['name','email','city','message'])data[key]=data[key].trim();
@@ -54,5 +56,10 @@ form.addEventListener('submit',e=>{
   document.querySelector('#copy-quote').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(message);document.querySelector('#copy-status').textContent='Consulta copiada.';}catch{document.querySelector('#quote-summary').select();document.querySelector('#copy-status').textContent='Seleccionamos el texto. Puedes copiarlo manualmente.';}});
 });
 
-const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}});},{threshold:0.08});
+if(form){
+ const params=new URLSearchParams(location.search),selected=activeSpaces.find(s=>s.id===params.get('ambiente'));
+ const project=projects.find(p=>p.id===params.get('proyecto')&&p.space===selected?.id);
+ if(selected){form.elements.type.value=selected.name;form.elements.message.value=project?`Me interesa consultar por «${project.name}» en ${selected.name}. `:`Me interesa consultar por ${selected.name.toLowerCase()}. `;}
+}
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}}),{threshold:.08});
 document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));
