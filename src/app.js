@@ -3,6 +3,8 @@ import { activeSpaces, projects } from './data/spaces.js';
 import { media } from './data/media.js';
 import { whatsappUrl, quoteMessage } from './services/contact.js';
 import { escapeHtml as esc } from './components/catalog.js';
+import {availableStages} from './components/project-stages.js';
+import {comparisonMarkup,initComparison} from './components/comparison.js';
 const page=document.body.dataset.page,space=activeSpaces.find(s=>s.id===document.body.dataset.space);
 if(page==='index.html'){
  const legacy={'#a-medida':'proyectos-a-medida.html','#terrazas-jardines':'terrazas-jardines.html','#proyectos':'proyectos-a-medida.html','#cotizar':'contacto.html#cotizar','#catalogo':'index.html#ambientes'};
@@ -22,26 +24,46 @@ function showDialog(html,label){lastFocus=document.activeElement;dialogContent.i
 dialog.addEventListener('close',()=>{dialogContent.querySelectorAll('video').forEach(v=>v.pause());document.body.classList.remove('modal-open');gallery=null;lastFocus?.focus();});
 document.querySelector('#close-dialog').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
-function changeView(i){
- if(!gallery)return;gallery.index=(i+gallery.project.images.length)%gallery.project.images.length;
- const m=media[gallery.project.images[gallery.index]],image=dialogContent.querySelector('#gallery-image');
- image.src='./'+m.src;image.alt=`${gallery.project.name} · Vista ${gallery.index+1}`;
- dialogContent.querySelector('#full-photo').href='./'+m.src;
- dialogContent.querySelector('#gallery-counter').textContent=`Vista ${gallery.index+1} de ${gallery.project.images.length}`;
- dialogContent.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.view)===gallery.index)));
+function galleryLabel(){
+ const stage=gallery.chronological?availableStages(gallery.project).find(s=>s.id===gallery.stage):null;
+ return `${stage?stage.label+' · ':''}Vista ${gallery.index+1} de ${gallery.images.length}`;
 }
-function showProject(project){
- const environment=activeSpaces.find(s=>s.id===project.space),first=media[project.images[0]];
- const consultation=whatsappUrl(`Hola, FATCO. Vi «${project.name}» en ${environment.name}. Quisiera consultar las posibilidades para mi espacio, medidas, terminaciones y valor.`);
- const quote='./contacto.html?'+new URLSearchParams({ambiente:project.space,proyecto:project.id})+'#cotizar';
- showDialog(`<div class="project-viewer"><div class="gallery-stage"><img id="gallery-image" src="./${first.src}" alt="${esc(project.name)} · Vista 1"><div class="gallery-controls">${project.images.length>1?'<button type="button" id="previous-view" aria-label="Vista anterior">←</button>':''}<span id="gallery-counter" role="status">Vista 1 de ${project.images.length}</span>${project.images.length>1?'<button type="button" id="next-view" aria-label="Vista siguiente">→</button>':''}<a id="full-photo" href="./${first.src}" target="_blank" rel="noopener noreferrer">Abrir foto completa ↗</a></div>${project.images.length>1?`<div class="gallery-thumbnails" role="group" aria-label="Vistas de ${esc(project.name)}">${project.images.map((id,i)=>`<button type="button" data-view="${i}" aria-pressed="${i===0}" aria-label="Ver vista ${i+1}"><img src="./${media[id].src}" alt="" loading="lazy"><span>${i+1}</span></button>`).join('')}</div>`:''}</div><div class="project-viewer-copy"><p class="eyebrow">${esc(environment.name)}</p><h2>${esc(project.name)}</h2><p>${esc(project.description)}</p><dl><div><dt>Dimensiones y materiales</dt><dd>Por confirmar con FATCO</dd></div><div><dt>Valor y disponibilidad</dt><dd>Consultar con FATCO</dd></div></dl><a class="button primary" href="${consultation}" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a><a class="text-link" href="${quote}">Incluir en mi cotización</a></div></div>`,project.name);
- gallery={project,index:0};
+function galleryFrame(){
+ const {project,images}=gallery,first=media[images[0]];
+ return `<div class="gallery-stage"><img id="gallery-image" src="./${first.src}" alt="${esc(project.name)} · ${esc(galleryLabel())}"><div class="gallery-controls">${images.length>1?'<button type="button" id="previous-view" aria-label="Vista anterior">←</button>':''}<span id="gallery-counter" role="status">${galleryLabel()}</span>${images.length>1?'<button type="button" id="next-view" aria-label="Vista siguiente">→</button>':''}<a id="full-photo" href="./${first.src}" target="_blank" rel="noopener noreferrer">Abrir foto completa ↗</a></div>${images.length>1?`<div class="gallery-thumbnails" role="group" aria-label="Vistas de ${esc(project.name)}">${images.map((id,i)=>`<button type="button" data-view="${i}" aria-pressed="${i===0}" aria-label="Ver vista ${i+1}"><img src="./${media[id].src}" alt="" loading="lazy"><span>${i+1}</span></button>`).join('')}</div>`:''}</div>`;
+}
+function bindGallery(){
  dialogContent.querySelector('#previous-view')?.addEventListener('click',()=>changeView(gallery.index-1));
  dialogContent.querySelector('#next-view')?.addEventListener('click',()=>changeView(gallery.index+1));
  dialogContent.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>changeView(Number(b.dataset.view))));
 }
+function changeView(i){
+ if(!gallery)return;gallery.index=(i+gallery.images.length)%gallery.images.length;
+ const m=media[gallery.images[gallery.index]],image=dialogContent.querySelector('#gallery-image');
+ image.src='./'+m.src;image.alt=`${gallery.project.name} · ${galleryLabel()}`;
+ dialogContent.querySelector('#full-photo').href='./'+m.src;
+ dialogContent.querySelector('#gallery-counter').textContent=galleryLabel();
+ dialogContent.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.view)===gallery.index)));
+}
+function selectStage(id){
+ if(!gallery?.project.stages?.[id]?.length)return;
+ gallery.stage=id;gallery.images=gallery.project.stages[id];gallery.index=0;
+ dialogContent.querySelector('#project-gallery').innerHTML=galleryFrame();
+ dialogContent.querySelectorAll('[data-stage]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.stage===id)));
+ bindGallery();
+}
+function showProject(project){
+ const environment=activeSpaces.find(s=>s.id===project.space),stages=availableStages(project);
+ gallery={project,index:0,chronological:stages.length>1,stage:stages[0]?.id,images:stages.length>1?project.stages[stages[0].id]:project.images};
+ const consultation=whatsappUrl(`Hola, FATCO. Vi «${project.name}» en ${environment.name}. Quisiera consultar las posibilidades para mi espacio, medidas, terminaciones y valor.`);
+ const quote='./contacto.html?'+new URLSearchParams({ambiente:project.space,proyecto:project.id})+'#cotizar';
+ const steps=stages.length>1?`<div class="project-stages" role="group" aria-label="Etapas del proyecto">${stages.map((s,i)=>`<button type="button" data-stage="${s.id}" aria-pressed="${i===0}"><strong>${s.label}</strong><span>${s.description}</span><small>${project.stages[s.id].length} ${project.stages[s.id].length===1?'foto':'fotos'}</small></button>`).join('')}</div>`:'';
+ showDialog(`<div class="project-viewer">${steps}<div id="project-gallery">${galleryFrame()}</div>${comparisonMarkup(project,media)}<div class="project-viewer-copy"><p class="eyebrow">${esc(environment.name)}</p><h2>${esc(project.name)}</h2><p>${esc(project.description)}</p><dl><div><dt>Dimensiones y materiales</dt><dd>Por confirmar con FATCO</dd></div><div><dt>Valor y disponibilidad</dt><dd>Consultar con FATCO</dd></div></dl><a class="button primary" href="${consultation}" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a><a class="text-link" href="${quote}">Incluir en mi cotización</a></div></div>`,project.name);
+ bindGallery();initComparison(dialogContent);
+ dialogContent.querySelectorAll('[data-stage]').forEach(b=>b.addEventListener('click',()=>selectStage(b.dataset.stage)));
+}
 document.querySelectorAll('[data-project]').forEach(b=>b.addEventListener('click',()=>{const project=projects.find(p=>p.id===b.dataset.project);if(project)showProject(project);}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();if(dialog.open&&gallery&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();changeView(gallery.index+(e.key==='ArrowLeft'?-1:1));}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();if(dialog.open&&gallery&&!e.target.matches('input[type=range]')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();changeView(gallery.index+(e.key==='ArrowLeft'?-1:1));}});
 const form=document.querySelector('#quote-form');
 if(form)form.addEventListener('submit',e=>{
   e.preventDefault(); if(!form.reportValidity())return;

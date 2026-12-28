@@ -4,214 +4,256 @@
   "authorization": "Confirmación explícita del solicitante en este chat; autorización por WhatsApp, sin acceder a la conversación privada.",
   "records": [
     {
-      "source": "imagenes-fatco/cocina/cocina 1/IMG_4866.JPG",
+      "source": "imagenes-fatco/cocina/proyecto_cocina_1/antes/IMG_4866.JPG",
       "sourceSha256": "2a174fdb40330c22e54e27618668ef336e63633f89470f9e3dddb84c8a59e4a1",
       "sourceBytes": 4174498,
       "kind": "photo",
       "id": "cocina-cocina-1-img-4866",
       "output": "public/assets/cocina-cocina-1-img-4866.webp",
       "outputBytes": 73830,
-      "reused": false
+      "reused": true,
+      "stage": "antes",
+      "projectFolder": "cocina/proyecto_cocina_1"
     },
     {
-      "source": "imagenes-fatco/cocina/cocina 1/IMG_6155.jpeg",
-      "sourceSha256": "5752150f9e6168a5ce212c951688006515108d0100e6f716bdd8619cedb4efd6",
-      "sourceBytes": 2492989,
-      "kind": "photo",
-      "id": "cocina-cocina-1-img-6155",
-      "output": "public/assets/cocina-cocina-1-img-6155.webp",
-      "outputBytes": 166442,
-      "reused": false
-    },
-    {
-      "source": "imagenes-fatco/cocina/cocina 1/IMG_6156.jpeg",
-      "sourceSha256": "43f2ae52fb824b21f24828225f3943dcfdf79ab4df96d74822bcea5f74f0d73b",
-      "sourceBytes": 2354411,
-      "kind": "photo",
-      "id": "cocina-cocina-1-img-6156",
-      "output": "public/assets/cocina-cocina-1-img-6156.webp",
-      "outputBytes": 143536,
-      "reused": false
-    },
-    {
-      "source": "imagenes-fatco/cocina/cocina 1/IMG_9454.jpeg",
+      "source": "imagenes-fatco/cocina/proyecto_cocina_1/despues/IMG_9454.jpeg",
       "sourceSha256": "15ecf9997087c90453b52bad82c7bf35d143d26fa8d80dfa4a29e6001dee0090",
       "sourceBytes": 4694816,
       "kind": "photo",
       "id": "cocina-cocina-1-img-9454",
       "output": "public/assets/cocina-cocina-1-img-9454.webp",
       "outputBytes": 188986,
-      "reused": false
+      "reused": true,
+      "stage": "despues",
+      "projectFolder": "cocina/proyecto_cocina_1"
     },
     {
-      "source": "imagenes-fatco/cocina/cocina 1/IMG_9455.jpeg",
+      "source": "imagenes-fatco/cocina/proyecto_cocina_1/despues/IMG_9455.jpeg",
       "sourceSha256": "a9fb15a23947ea5c5db3b38690dc294e38fc838158c3a659679e103ae989e690",
       "sourceBytes": 4285043,
       "kind": "photo",
       "id": "cocina-cocina-1-img-9455",
       "output": "public/assets/cocina-cocina-1-img-9455.webp",
       "outputBytes": 146954,
-      "reused": false
+      "reused": true,
+      "stage": "despues",
+      "projectFolder": "cocina/proyecto_cocina_1"
     },
     {
-      "source": "imagenes-fatco/cocina/cocina 1/IMG_9456.jpeg",
+      "source": "imagenes-fatco/cocina/proyecto_cocina_1/despues/IMG_9456.jpeg",
       "sourceSha256": "7d7d6bee3bc6826d69b3e627a8797c6bf9be748e73e31951897692323dd58b7a",
       "sourceBytes": 2454173,
       "kind": "photo",
       "id": "cocina-cocina-1-img-9456",
       "output": "public/assets/cocina-cocina-1-img-9456.webp",
       "outputBytes": 134890,
-      "reused": false
+      "reused": true,
+      "stage": "despues",
+      "projectFolder": "cocina/proyecto_cocina_1"
     },
     {
-      "source": "imagenes-fatco/cocina/cocina 1/IMG_9460.jpeg",
+      "source": "imagenes-fatco/cocina/proyecto_cocina_1/despues/IMG_9460.jpeg",
       "sourceSha256": "bee390e84fc221fe814c404da241b54c4b3606d5f6d68f6835442cd9c10eaeab",
       "sourceBytes": 2623074,
       "kind": "photo",
       "id": "cocina-cocina-1-img-9460",
       "output": "public/assets/cocina-cocina-1-img-9460.webp",
       "outputBytes": 151962,
-      "reused": false
+      "reused": true,
+      "stage": "despues",
+      "projectFolder": "cocina/proyecto_cocina_1"
     },
     {
-      "source": "imagenes-fatco/cocina/cocina 2/IMG_6899.jpeg",
+      "source": "imagenes-fatco/cocina/proyecto_cocina_1/durante/IMG_6155.jpeg",
+      "sourceSha256": "5752150f9e6168a5ce212c951688006515108d0100e6f716bdd8619cedb4efd6",
+      "sourceBytes": 2492989,
+      "kind": "photo",
+      "id": "cocina-cocina-1-img-6155",
+      "output": "public/assets/cocina-cocina-1-img-6155.webp",
+      "outputBytes": 166442,
+      "reused": true,
+      "stage": "durante",
+      "projectFolder": "cocina/proyecto_cocina_1"
+    },
+    {
+      "source": "imagenes-fatco/cocina/proyecto_cocina_1/durante/IMG_6156.jpeg",
+      "sourceSha256": "43f2ae52fb824b21f24828225f3943dcfdf79ab4df96d74822bcea5f74f0d73b",
+      "sourceBytes": 2354411,
+      "kind": "photo",
+      "id": "cocina-cocina-1-img-6156",
+      "output": "public/assets/cocina-cocina-1-img-6156.webp",
+      "outputBytes": 143536,
+      "reused": true,
+      "stage": "durante",
+      "projectFolder": "cocina/proyecto_cocina_1"
+    },
+    {
+      "source": "imagenes-fatco/cocina/proyecto_cocina_2/antes/IMG_6899.jpeg",
       "sourceSha256": "ab62c717154aa388d05c5a3f40676a778233b82d1f5a76daccb4ab045eda7414",
       "sourceBytes": 3136002,
       "kind": "photo",
       "id": "cocina-cocina-2-img-6899",
       "output": "public/assets/cocina-cocina-2-img-6899.webp",
       "outputBytes": 134486,
-      "reused": false
+      "reused": true,
+      "stage": "antes",
+      "projectFolder": "cocina/proyecto_cocina_2"
     },
     {
-      "source": "imagenes-fatco/cocina/cocina 2/IMG_6919.jpeg",
-      "sourceSha256": "b3e728e859387270b7342b49ab036a7fb6213be3c4290ae58b0f375816ff68d3",
-      "sourceBytes": 2865476,
-      "kind": "photo",
-      "id": "cocina-cocina-2-img-6919",
-      "output": "public/assets/cocina-cocina-2-img-6919.webp",
-      "outputBytes": 185460,
-      "reused": false
-    },
-    {
-      "source": "imagenes-fatco/cocina/cocina 2/IMG_6921.jpeg",
+      "source": "imagenes-fatco/cocina/proyecto_cocina_2/despues/IMG_6921.jpeg",
       "sourceSha256": "2a3d9342230a549e893006b4b767a0e4090762c61e86d51a9d435f03d464f5b4",
       "sourceBytes": 2922592,
       "kind": "photo",
       "id": "cocina-cocina-2-img-6921",
       "output": "public/assets/cocina-cocina-2-img-6921.webp",
       "outputBytes": 169650,
-      "reused": false
+      "reused": true,
+      "stage": "despues",
+      "projectFolder": "cocina/proyecto_cocina_2"
     },
     {
-      "source": "imagenes-fatco/cocina/cocina 2/IMG_6960.jpeg",
+      "source": "imagenes-fatco/cocina/proyecto_cocina_2/despues/IMG_6960.jpeg",
       "sourceSha256": "9c11a676fec5d5f1c1dd03ae5b69338fe6ac62503685d34afbac113b34c1d845",
       "sourceBytes": 3325525,
       "kind": "photo",
       "id": "cocina-cocina-2-img-6960",
       "output": "public/assets/cocina-cocina-2-img-6960.webp",
       "outputBytes": 184304,
-      "reused": false
+      "reused": true,
+      "stage": "despues",
+      "projectFolder": "cocina/proyecto_cocina_2"
     },
     {
-      "source": "imagenes-fatco/cocina/cocina 2/IMG_6961.jpeg",
+      "source": "imagenes-fatco/cocina/proyecto_cocina_2/despues/IMG_6961.jpeg",
       "sourceSha256": "f46fff461bd6525df1ad65fcbc108ad5dbeb4a564cbbe3bcdebff2400d60fbc0",
       "sourceBytes": 2625664,
       "kind": "photo",
       "id": "cocina-cocina-2-img-6961",
       "output": "public/assets/cocina-cocina-2-img-6961.webp",
       "outputBytes": 137234,
-      "reused": false
+      "reused": true,
+      "stage": "despues",
+      "projectFolder": "cocina/proyecto_cocina_2"
     },
     {
-      "source": "imagenes-fatco/cocina/cocina 3/IMG_7104.jpeg",
+      "source": "imagenes-fatco/cocina/proyecto_cocina_2/durante/IMG_6919.jpeg",
+      "sourceSha256": "b3e728e859387270b7342b49ab036a7fb6213be3c4290ae58b0f375816ff68d3",
+      "sourceBytes": 2865476,
+      "kind": "photo",
+      "id": "cocina-cocina-2-img-6919",
+      "output": "public/assets/cocina-cocina-2-img-6919.webp",
+      "outputBytes": 185460,
+      "reused": true,
+      "stage": "durante",
+      "projectFolder": "cocina/proyecto_cocina_2"
+    },
+    {
+      "source": "imagenes-fatco/cocina/proyecto_cocina_3/antes/IMG_7104.jpeg",
       "sourceSha256": "ae3df791ebad8f2693a06ffc51e069334bd7f19987a99150a3e6a2aeb706bbd5",
       "sourceBytes": 2818685,
       "kind": "photo",
       "id": "cocina-cocina-3-img-7104",
       "output": "public/assets/cocina-cocina-3-img-7104.webp",
       "outputBytes": 159834,
-      "reused": false
+      "reused": true,
+      "stage": "antes",
+      "projectFolder": "cocina/proyecto_cocina_3"
     },
     {
-      "source": "imagenes-fatco/cocina/cocina 3/IMG_7107.jpeg",
-      "sourceSha256": "6c1d88c475cea02b4f9545e588b0061bcbbc7e69ba46d90a4bf89489a2659c4d",
-      "sourceBytes": 3466108,
-      "kind": "photo",
-      "id": "cocina-cocina-3-img-7107",
-      "output": "public/assets/cocina-cocina-3-img-7107.webp",
-      "outputBytes": 174480,
-      "reused": false
-    },
-    {
-      "source": "imagenes-fatco/cocina/cocina 3/IMG_7128.jpeg",
+      "source": "imagenes-fatco/cocina/proyecto_cocina_3/despues/IMG_7128.jpeg",
       "sourceSha256": "ea21cb08e5aae3d67b2e82068ba3ce536aea8b8c9cbd70c5366d0af0ab5b14b4",
       "sourceBytes": 3209655,
       "kind": "photo",
       "id": "cocina-cocina-3-img-7128",
       "output": "public/assets/cocina-cocina-3-img-7128.webp",
       "outputBytes": 125074,
-      "reused": false
+      "reused": true,
+      "stage": "despues",
+      "projectFolder": "cocina/proyecto_cocina_3"
     },
     {
-      "source": "imagenes-fatco/cocina/cocina 3/IMG_7129.jpeg",
+      "source": "imagenes-fatco/cocina/proyecto_cocina_3/despues/IMG_7129.jpeg",
       "sourceSha256": "d238f1850358f0a99979b0e1950f2fa4b902453f9e1c030d7d9505741bf3c36d",
       "sourceBytes": 3619713,
       "kind": "photo",
       "id": "cocina-cocina-3-img-7129",
       "output": "public/assets/cocina-cocina-3-img-7129.webp",
       "outputBytes": 201850,
-      "reused": false
+      "reused": true,
+      "stage": "despues",
+      "projectFolder": "cocina/proyecto_cocina_3"
     },
     {
-      "source": "imagenes-fatco/cocina/cocina 3/IMG_7133.jpeg",
+      "source": "imagenes-fatco/cocina/proyecto_cocina_3/despues/IMG_7133.jpeg",
       "sourceSha256": "3e3baf721c61eb9fe2e5ac25b849430392018f07194615c4736458ce60a5e9a8",
       "sourceBytes": 3640715,
       "kind": "photo",
       "id": "cocina-cocina-3-img-7133",
       "output": "public/assets/cocina-cocina-3-img-7133.webp",
       "outputBytes": 224762,
-      "reused": false
+      "reused": true,
+      "stage": "despues",
+      "projectFolder": "cocina/proyecto_cocina_3"
     },
     {
-      "source": "imagenes-fatco/cocina/cocina 3/IMG_7137.jpeg",
+      "source": "imagenes-fatco/cocina/proyecto_cocina_3/despues/IMG_7137.jpeg",
       "sourceSha256": "851c8508fb0b4405d45687b72cdce12a29fddc2567c3201fdf78590d13c228e7",
       "sourceBytes": 2999068,
       "kind": "photo",
       "id": "cocina-cocina-3-img-7137",
       "output": "public/assets/cocina-cocina-3-img-7137.webp",
       "outputBytes": 184534,
-      "reused": false
+      "reused": true,
+      "stage": "despues",
+      "projectFolder": "cocina/proyecto_cocina_3"
     },
     {
-      "source": "imagenes-fatco/cocina/cocina 3/IMG_7138.jpeg",
+      "source": "imagenes-fatco/cocina/proyecto_cocina_3/despues/IMG_7138.jpeg",
       "sourceSha256": "7055c4ae81335f001491668648b31fa54d52734aeedb896669288074b4956caa",
       "sourceBytes": 2983488,
       "kind": "photo",
       "id": "cocina-cocina-3-img-7138",
       "output": "public/assets/cocina-cocina-3-img-7138.webp",
       "outputBytes": 135104,
-      "reused": false
+      "reused": true,
+      "stage": "despues",
+      "projectFolder": "cocina/proyecto_cocina_3"
     },
     {
-      "source": "imagenes-fatco/cocina/cocina 3/IMG_7222.jpeg",
+      "source": "imagenes-fatco/cocina/proyecto_cocina_3/despues/IMG_7222.jpeg",
       "sourceSha256": "ddf254af059d26ba83f86afc026c57febaaaffd6b13b1ffb8755f94583f17005",
       "sourceBytes": 3359119,
       "kind": "photo",
       "id": "cocina-cocina-3-img-7222",
       "output": "public/assets/cocina-cocina-3-img-7222.webp",
       "outputBytes": 143480,
-      "reused": false
+      "reused": true,
+      "stage": "despues",
+      "projectFolder": "cocina/proyecto_cocina_3"
     },
     {
-      "source": "imagenes-fatco/cocina/cocina 3/IMG_7223.jpeg",
+      "source": "imagenes-fatco/cocina/proyecto_cocina_3/despues/IMG_7223.jpeg",
       "sourceSha256": "6148c2380f3c660a417870a30a6e1ccec9533bb34890b6ed6d72a46fb8a47a7e",
       "sourceBytes": 3380315,
       "kind": "photo",
       "id": "cocina-cocina-3-img-7223",
       "output": "public/assets/cocina-cocina-3-img-7223.webp",
       "outputBytes": 116846,
-      "reused": false
+      "reused": true,
+      "stage": "despues",
+      "projectFolder": "cocina/proyecto_cocina_3"
+    },
+    {
+      "source": "imagenes-fatco/cocina/proyecto_cocina_3/durante/IMG_7107.jpeg",
+      "sourceSha256": "6c1d88c475cea02b4f9545e588b0061bcbbc7e69ba46d90a4bf89489a2659c4d",
+      "sourceBytes": 3466108,
+      "kind": "photo",
+      "id": "cocina-cocina-3-img-7107",
+      "output": "public/assets/cocina-cocina-3-img-7107.webp",
+      "outputBytes": 174480,
+      "reused": true,
+      "stage": "durante",
+      "projectFolder": "cocina/proyecto_cocina_3"
     },
     {
       "source": "imagenes-fatco/dormitorio/WhatsApp Image 2026-11-25 at 16.23.17 (1).jpeg",
@@ -341,7 +383,7 @@
       "id": "cocina-img-6957",
       "output": "public/assets/cocina-img-6957.mp4",
       "outputBytes": 14287849,
-      "reused": false
+      "reused": true
     },
     {
       "source": "videos-fatco/dormitorio/WhatsApp Video 2026-11-25 at 16.23.23.mp4",

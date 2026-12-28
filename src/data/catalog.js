@@ -2,4 +2,4 @@
 import {activeSpaces,projects} from './spaces.js';
 import {media} from './media.js';
 export const categories=activeSpaces.map(s=>({id:s.id,label:s.name}));
-export const products=projects.map(p=>({...p,category:p.space,images:p.images.map(id=>media[id].src.replace('assets/','')),image:media[p.images[0]].src.replace('assets/',''),dimensions:null,materials:null,price:null,currency:'CLP',illustrative:false}));
+export const products=projects.map(p=>({...p,category:p.space,images:p.images.map(id=>media[id].src.replace('assets/','')),image:media[p.cover||p.images[0]].src.replace('assets/',''),dimensions:null,materials:null,price:null,currency:'CLP',illustrative:false}));

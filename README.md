@@ -29,6 +29,8 @@ El nuevo lote de cocinas (21 fotografías y IMG_6957.MOV) fue autorizado expresa
 
 ## Comprobación y publicación
 
+La presentación Antes / Durante / Después se genera a partir de las carpetas del propietario. Las instrucciones de incorporación, configuración de portadas, comparación y verificación están en [docs/ETAPAS-PROYECTOS.md](docs/ETAPAS-PROYECTOS.md). Las galerías anteriores se conservan cuando las nuevas carpetas de etapas están vacías.
+
 1. npm run build
 2. npm run check
 3. node scripts/publish-github.mjs
