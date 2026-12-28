@@ -48,4 +48,8 @@ Los identificadores deben pertenecer a sus respectivas etapas. Además, las rela
 - Control deslizante: escenario local desechable con la misma foto del propietario en ambas capas, sin presentar una transformación ficticia. Verificados arrastre de ratón (76 %), teclas Inicio/Fin y flecha derecha, actualización de recorte y descripción accesible. No se publicó el escenario. El gesto táctil no se comprobó en un dispositivo físico.
 - Los videos no se recodificaron ni se modificaron sus rutas. Se conserva el video general. No se repitieron pruebas extensivas de funciones ajenas a este cambio.
 
-El estado final de publicación se registra al concluir el despliegue.
+## Publicación verificada
+
+GitHub Pages completó correctamente el despliegue de `5cc8f12487c776e946e9b15c398b2ce841fec8a7` en la [ejecución 52406113786](https://github.com/Rnrb39/fatco-muebles-demo/actions/runs/52406113786). `node scripts/check.mjs --public` comprobó 64 archivos con resultado correcto: HTTP 200, comparación de contenido en documentos/módulos y tamaño de recursos multimedia reutilizados. Se verificó además en navegador público el cambio Durante / Después del Proyecto 01, la ruta de ampliación final, la comparación independiente y la ausencia de errores de consola e imágenes rotas en esa vista.
+
+Revisión: https://rnrb39.github.io/fatco-muebles-demo/cocinas.html . El enlace principal anterior permanece en https://rnrb39.github.io/fatco-muebles-demo/ . Evidencia local de la vista publicada: `docs/qa/etapas-publicado.jpg` (excluida del repositorio).
