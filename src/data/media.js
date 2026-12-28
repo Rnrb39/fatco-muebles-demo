@@ -7,20 +7,6 @@ export const media = {
     "width": 1600,
     "height": 1200
   },
-  "cocina-cocina-1-img-6155": {
-    "id": "cocina-cocina-1-img-6155",
-    "kind": "photo",
-    "src": "assets/cocina-cocina-1-img-6155.webp",
-    "width": 1600,
-    "height": 1200
-  },
-  "cocina-cocina-1-img-6156": {
-    "id": "cocina-cocina-1-img-6156",
-    "kind": "photo",
-    "src": "assets/cocina-cocina-1-img-6156.webp",
-    "width": 1600,
-    "height": 1200
-  },
   "cocina-cocina-1-img-9454": {
     "id": "cocina-cocina-1-img-9454",
     "kind": "photo",
@@ -49,17 +35,24 @@ export const media = {
     "width": 1600,
     "height": 1200
   },
+  "cocina-cocina-1-img-6155": {
+    "id": "cocina-cocina-1-img-6155",
+    "kind": "photo",
+    "src": "assets/cocina-cocina-1-img-6155.webp",
+    "width": 1600,
+    "height": 1200
+  },
+  "cocina-cocina-1-img-6156": {
+    "id": "cocina-cocina-1-img-6156",
+    "kind": "photo",
+    "src": "assets/cocina-cocina-1-img-6156.webp",
+    "width": 1600,
+    "height": 1200
+  },
   "cocina-cocina-2-img-6899": {
     "id": "cocina-cocina-2-img-6899",
     "kind": "photo",
     "src": "assets/cocina-cocina-2-img-6899.webp",
-    "width": 1600,
-    "height": 1200
-  },
-  "cocina-cocina-2-img-6919": {
-    "id": "cocina-cocina-2-img-6919",
-    "kind": "photo",
-    "src": "assets/cocina-cocina-2-img-6919.webp",
     "width": 1600,
     "height": 1200
   },
@@ -84,17 +77,17 @@ export const media = {
     "width": 1600,
     "height": 1200
   },
+  "cocina-cocina-2-img-6919": {
+    "id": "cocina-cocina-2-img-6919",
+    "kind": "photo",
+    "src": "assets/cocina-cocina-2-img-6919.webp",
+    "width": 1600,
+    "height": 1200
+  },
   "cocina-cocina-3-img-7104": {
     "id": "cocina-cocina-3-img-7104",
     "kind": "photo",
     "src": "assets/cocina-cocina-3-img-7104.webp",
-    "width": 1600,
-    "height": 1200
-  },
-  "cocina-cocina-3-img-7107": {
-    "id": "cocina-cocina-3-img-7107",
-    "kind": "photo",
-    "src": "assets/cocina-cocina-3-img-7107.webp",
     "width": 1600,
     "height": 1200
   },
@@ -144,6 +137,13 @@ export const media = {
     "id": "cocina-cocina-3-img-7223",
     "kind": "photo",
     "src": "assets/cocina-cocina-3-img-7223.webp",
+    "width": 1600,
+    "height": 1200
+  },
+  "cocina-cocina-3-img-7107": {
+    "id": "cocina-cocina-3-img-7107",
+    "kind": "photo",
+    "src": "assets/cocina-cocina-3-img-7107.webp",
     "width": 1600,
     "height": 1200
   },
@@ -259,5 +259,52 @@ export const media = {
     "height": 1280,
     "duration": 20.015601,
     "poster": "assets/terrazas-jardines-portada.webp"
+  }
+};
+export const stageGroups = {
+  "cocina/proyecto_cocina_1": {
+    "antes": [
+      "cocina-cocina-1-img-4866"
+    ],
+    "durante": [
+      "cocina-cocina-1-img-6155",
+      "cocina-cocina-1-img-6156"
+    ],
+    "despues": [
+      "cocina-cocina-1-img-9454",
+      "cocina-cocina-1-img-9455",
+      "cocina-cocina-1-img-9456",
+      "cocina-cocina-1-img-9460"
+    ]
+  },
+  "cocina/proyecto_cocina_2": {
+    "antes": [
+      "cocina-cocina-2-img-6899"
+    ],
+    "durante": [
+      "cocina-cocina-2-img-6919"
+    ],
+    "despues": [
+      "cocina-cocina-2-img-6921",
+      "cocina-cocina-2-img-6960",
+      "cocina-cocina-2-img-6961"
+    ]
+  },
+  "cocina/proyecto_cocina_3": {
+    "antes": [
+      "cocina-cocina-3-img-7104"
+    ],
+    "durante": [
+      "cocina-cocina-3-img-7107"
+    ],
+    "despues": [
+      "cocina-cocina-3-img-7128",
+      "cocina-cocina-3-img-7129",
+      "cocina-cocina-3-img-7133",
+      "cocina-cocina-3-img-7137",
+      "cocina-cocina-3-img-7138",
+      "cocina-cocina-3-img-7222",
+      "cocina-cocina-3-img-7223"
+    ]
   }
 };
