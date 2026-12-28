@@ -1,4 +1,4 @@
-import { business } from '../data/config.js?v=1230c55f657d';
+import { business } from '../data/config.js?v=f7c575c16615';
 export function whatsappUrl(message = 'Hola, FATCO. Vengo desde el prototipo web y quisiera consultar por un mueble.') {
   if (!/^\d{10,15}$/.test(business.whatsapp)) return null;
   return `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(message)}`;
