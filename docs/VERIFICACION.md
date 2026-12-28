@@ -56,3 +56,7 @@ La evidencia y los límites de la revisión de esta versión están en [PERSONAL
 ## Terrazas y jardines — 03/12/2026
 
 Ver [PERSONALIZACION-2026-12-03.md](PERSONALIZACION-2026-12-03.md) para el nuevo lote, autorización confirmada, despliegue y comprobaciones acotadas. Sustituye la clasificación anterior de línea estándar por Muebles para terrazas y jardines.
+
+## Reorganización por ambientes — 28/12/2026
+
+El estado vigente se documenta en [AMBIENTES-2026-12-28.md](AMBIENTES-2026-12-28.md). Se conservaron las 32 fotografías y cuatro videos, con páginas independientes, biblioteca centralizada, cotización contextual y rutas compatibles con GitHub Pages. Las verificaciones anteriores se conservan como historial de las versiones de una sola página.

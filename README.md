@@ -23,7 +23,7 @@ Sitio estático sin dependencias de ejecución, analítica ni servicios de pago.
 
 Los originales están excluidos de Git y se respetan las subcarpetas manuales cocina, dormitorio, quincho y terraza. `node scripts/prepare-library.mjs` recorre ambos árboles, reconoce material publicado por SHA-256, reutiliza las copias existentes y procesa únicamente recursos sin copia web. También se admite `node scripts/prepare-fatco-media.mjs --library`. El inventario actualizado es docs/MEDIA-LIBRARY.json. Los inventarios de noviembre y diciembre se conservan como evidencia histórica: sus rutas originales describen la organización de esa fecha.
 
-Los modos históricos del preparador localizan por nombre único los archivos trasladados mediante scripts/original-path.mjs. No es necesario regenerar recursos para cambiar textos o categorías. Los scripts históricos check-outdoor/verify-public describen estructuras anteriores; el control vigente es npm run check y node scripts/check.mjs --public.
+Los modos históricos del preparador localizan por nombre único los archivos trasladados mediante scripts/original-path.mjs. No es necesario regenerar recursos para cambiar textos o categorías. Los comandos anteriores check-outdoor/verify-public se conservan como accesos compatibles que delegan al comprobador vigente: npm run check y node scripts/check.mjs --public.
 
 El nuevo lote de cocinas (21 fotografías y IMG_6957.MOV) fue autorizado expresamente por el solicitante en este chat, confirmando la autorización por WhatsApp. No se accedió a esa conversación. Se preservaron los originales y sus hashes; el MOV de 298 MB se publica exclusivamente mediante una copia MP4 optimizada, sin sus pistas auxiliares ni metadatos originales.
 

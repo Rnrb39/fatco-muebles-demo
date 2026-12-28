@@ -15,7 +15,9 @@ for(const file of routeFiles){
  for(const match of html.matchAll(/(?:src|href|poster)="([^"#]+)"/g)){
   const link=match[1];if(/^(https?:|mailto:|data:)/.test(link))continue;
   const target=new URL(link,'https://example.test/fatco/'+file);assert(target.pathname.startsWith('/fatco/'),'Ruta fuera de la subcarpeta: '+link);
-  const relative=decodeURIComponent(target.pathname.slice('/fatco/'.length));await access('dist/'+relative);checked.add(relative);
+  let relative=decodeURIComponent(target.pathname.slice('/fatco/'.length));
+  if(!relative||relative.endsWith('/'))relative+='index.html';
+  await access('dist/'+relative);checked.add(relative);
   if(target.hash&&relative.endsWith('.html')){const h=await readFile('dist/'+relative,'utf8');assert(h.includes(`id="${target.hash.slice(1)}"`),'Ancla rota: '+link);}
  }
 }
